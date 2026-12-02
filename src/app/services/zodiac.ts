@@ -37,73 +37,73 @@ const ANIMAL_WISDOM: Record<(typeof ANIMALS)[number], ZodiacQuote & { proverb: s
     chinese: '见微知著',
     pinyin: 'jiàn wēi zhī zhù',
     english: 'See the great in the small; notice what others overlook.',
-    proverb: '鼠目寸光，难见远景；审慎经营，方能长久。',
+    proverb: 'Look beyond the immediate and plan for lasting success.',
   },
   Ox: {
     chinese: '勤能补拙',
     pinyin: 'qín néng bǔ zhuō',
     english: 'Hard work can make up for a lack of talent.',
-    proverb: '牛无力犁难耕，人无志事难成。',
+    proverb: 'Steady effort turns difficult work into achievement.',
   },
   Tiger: {
     chinese: '虎虎生威',
     pinyin: 'hǔ hǔ shēng wēi',
     english: 'A tiger brings vigor and commanding strength.',
-    proverb: '龙腾虎跃，勇往直前。',
+    proverb: 'Meet each challenge with courage and momentum.',
   },
   Rabbit: {
     chinese: '守得云开见月明',
     pinyin: 'shǒu de yún kāi jiàn yuè míng',
     english: 'When the clouds clear, the moon shines again.',
-    proverb: '兔子不吃窝边草，却也懂得珍惜。',
+    proverb: 'Patience brings clarity; cherish what is close to you.',
   },
   Dragon: {
     chinese: '鲤鱼跃龙门',
     pinyin: 'lǐ yú yuè lóng mén',
     english: 'A carp leaping over the Dragon Gate achieves a great transformation.',
-    proverb: '龙凤呈祥，吉运常伴。',
+    proverb: 'Great transformation begins with a bold leap.',
   },
   Snake: {
     chinese: '深谋远虑',
     pinyin: 'shēn móu yuǎn lǜ',
     english: 'Plan deeply and consider the distant future.',
-    proverb: '蛇行有序，不争也能到达。',
+    proverb: 'Thoughtful planning finds a way forward.',
   },
   Horse: {
     chinese: '马到成功',
     pinyin: 'mǎ dào chéng gōng',
     english: 'Arrive like a galloping horse and achieve success at once.',
-    proverb: '千里之行始于足下，策马而行不负远方。',
+    proverb: 'A thousand-mile journey begins with the step you take today.',
   },
   Goat: {
     chinese: '和气生财',
     pinyin: 'hé qì shēng cái',
     english: 'Harmony and goodwill create prosperity.',
-    proverb: '羊群成势，和而不争。',
+    proverb: 'Harmony and cooperation make the whole stronger.',
   },
   Monkey: {
     chinese: '聪明机智',
     pinyin: 'cōng míng jī zhì',
     english: 'Meet every challenge with intelligence and wit.',
-    proverb: '猴儿活泼，智慧在变通之中。',
+    proverb: 'Stay curious, adaptable, and ready to find another way.',
   },
   Rooster: {
     chinese: '闻鸡起舞',
     pinyin: 'wén jī qǐ wǔ',
     english: 'Rise at the rooster call and practice with determined purpose.',
-    proverb: '雄鸡一唱天下白，努力终有曙光。',
+    proverb: 'Consistent effort brings a brighter tomorrow.',
   },
   Dog: {
     chinese: '忠诚为本',
     pinyin: 'zhōng chéng wéi běn',
     english: 'Let loyalty and integrity be the foundation.',
-    proverb: '犬守门户，忠不离身。',
+    proverb: 'Trust and loyalty are built through daily actions.',
   },
   Pig: {
     chinese: '知足常乐',
     pinyin: 'zhī zú cháng lè',
     english: 'Those who are content will always find happiness.',
-    proverb: '顺势而为，安然自得。',
+    proverb: 'Contentment makes room for lasting happiness.',
   },
 };
 
@@ -171,7 +171,7 @@ export class ZodiacService {
   readonly proverb = computed<string>(() => {
     const animal = this.animal();
     return ANIMAL_WISDOM[animal as (typeof ANIMALS)[number]]?.proverb
-      ?? '选择有效生日，了解你的生肖智慧。';
+      ?? 'Choose a valid birthday to discover your zodiac proverb.';
   });
 
   readonly chineseQuote = computed<string>(() => this.quote().chinese);
