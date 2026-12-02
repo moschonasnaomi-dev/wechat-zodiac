@@ -8,3 +8,142 @@ body {
 body {
   background: #ededed;
 }
+
+app-root {
+  --page-background: #ededed;
+  --panel-background: #fff;
+  --primary-text: #191919;
+  --secondary-text: #555;
+  --muted-text: #888;
+  --border-color: #e6e6e6;
+  --soft-border-color: #eee;
+  --surface-background: #f7f7f7;
+  --input-background: #fff;
+  --input-border: #d9d9d9;
+  --accent-text: #078c48;
+  --fortune-accent: #c8102e;
+  --fortune-badge: #c8102e;
+  --primary-button: #07c160;
+  --primary-button-hover: #06a653;
+  --surface-hover: #f0faf4;
+  --focus-ring: rgba(7, 193, 96, 0.3);
+  color-scheme: light;
+}
+
+app-root.dark-theme {
+  --page-background: #121614;
+  --panel-background: #1d2420;
+  --primary-text: #f2f5f3;
+  --secondary-text: #c3ccc6;
+  --muted-text: #a3afa7;
+  --border-color: #39443d;
+  --soft-border-color: #303a34;
+  --surface-background: #252e28;
+  --input-background: #202923;
+  --input-border: #526057;
+  --accent-text: #66d99a;
+  --fortune-accent: #ff8290;
+  --fortune-badge: #a10d28;
+  --primary-button: #087a47;
+  --primary-button-hover: #087341;
+  --surface-hover: #2d3b32;
+  --focus-ring: rgba(102, 217, 154, 0.55);
+  color-scheme: dark;
+}
+
+app-root .topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+app-root .theme-toggle {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+  color: var(--primary-text);
+  background: var(--surface-background);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+app-root .theme-toggle:hover {
+  background: var(--surface-hover);
+}
+
+app-root .theme-toggle:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+app-root .theme-toggle > span:first-child {
+  font-size: 18px;
+}
+
+app-root .location-suggestions {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--panel-background);
+  border: 1px solid var(--input-border);
+  border-radius: 12px;
+}
+
+app-root .location-suggestion {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  color: var(--primary-text);
+  background: var(--panel-background);
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+app-root .location-suggestion:hover,
+app-root .location-suggestion:focus-visible {
+  background: var(--surface-hover);
+  outline: 2px solid var(--accent-text);
+  outline-offset: -2px;
+}
+
+app-root .suggestion-error {
+  margin: 0;
+  color: var(--muted-text);
+  font-size: 13px;
+}
+
+app-root .location-notice {
+  margin: 12px 0 0;
+  color: var(--muted-text);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 420px) {
+  app-root .topbar-actions {
+    gap: 6px;
+    margin-left: auto;
+  }
+
+  app-root .theme-toggle {
+    width: 40px;
+    min-width: 40px;
+    padding: 0;
+  }
+
+  app-root .theme-toggle-label {
+    display: none;
+  }
+}
