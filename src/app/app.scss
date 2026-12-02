@@ -1,8 +1,8 @@
 :host {
   display: block;
   min-height: 100vh;
-  color: #191919;
-  background: #ededed;
+  color: var(--primary-text);
+  background: var(--page-background);
   font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
 }
 
@@ -24,8 +24,8 @@
   max-width: 1180px;
   margin: 0 auto 18px;
   padding: 12px 16px;
-  background: #fff;
-  border: 1px solid #e6e6e6;
+  background: var(--panel-background);
+  border: 1px solid var(--border-color);
   border-radius: 20px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
 }
@@ -82,7 +82,7 @@
 .brand-kicker,
 .eyebrow {
   margin: 0 0 3px;
-  color: #078c48;
+  color: var(--accent-text);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.16em;
@@ -93,7 +93,7 @@
 .panel-heading h2,
 .weather-heading h2 {
   margin: 0;
-  color: #191919;
+  color: var(--primary-text);
   font-family: "STSong", "Songti SC", "SimSun", serif;
 }
 
@@ -105,14 +105,14 @@
 .topbar-time {
   display: grid;
   justify-items: end;
-  color: #888;
+  color: var(--muted-text);
   font-size: 12px;
   line-height: 1.5;
   text-align: right;
 }
 
 .topbar-time strong {
-  color: #07a653;
+  color: var(--primary-button-hover);
   font-size: 16px;
   font-variant-numeric: tabular-nums;
 }
@@ -127,8 +127,8 @@
 
 .zodiac-panel,
 .weather-panel {
-  background: #fff;
-  border: 1px solid #e6e6e6;
+  background: var(--panel-background);
+  border: 1px solid var(--border-color);
   border-radius: 24px;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.045);
 }
@@ -177,7 +177,7 @@
 }
 
 .birthday-field label {
-  color: #888;
+  color: var(--muted-text);
   font-size: 13px;
   font-weight: 700;
 }
@@ -186,9 +186,9 @@
   width: 100%;
   min-height: 48px;
   padding: 10px 12px;
-  color: #191919;
-  background: #fff;
-  border: 1px solid #d9d9d9;
+  color: var(--primary-text);
+  background: var(--input-background);
+  border: 1px solid var(--input-border);
   border-radius: 12px;
   font: inherit;
   font-size: 16px;
@@ -196,7 +196,7 @@
 
 .birthday-field input:focus-visible,
 .location-search-button:focus-visible {
-  outline: 3px solid rgba(7, 193, 96, 0.3);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
 }
 
@@ -212,20 +212,20 @@
   align-content: center;
   gap: 7px;
   padding: 12px;
-  background: #f7f7f7;
-  border: 1px solid #eee;
+  background: var(--surface-background);
+  border: 1px solid var(--soft-border-color);
   border-radius: 14px;
 }
 
 .attribute-label {
-  color: #888;
+  color: var(--muted-text);
   font-family: "STSong", "Songti SC", serif;
   font-size: 12px;
   letter-spacing: 0.12em;
 }
 
 .attribute-grid strong {
-  color: #191919;
+  color: var(--primary-text);
   font-size: 15px;
 }
 
@@ -238,8 +238,8 @@
   gap: 14px;
   min-height: 132px;
   padding: 16px;
-  background: #fff;
-  border: 1px solid #eee;
+  background: var(--panel-background);
+  border: 1px solid var(--soft-border-color);
   border-radius: 16px;
 }
 
@@ -258,7 +258,7 @@
 }
 
 .quote-chinese {
-  color: #c8102e;
+  color: var(--fortune-accent);
   font-family: "STSong", "Songti SC", "SimSun", serif;
   font-size: 25px;
   font-weight: 700;
@@ -267,14 +267,14 @@
 
 .quote-pinyin {
   margin-top: 4px;
-  color: #888;
+  color: var(--muted-text);
   font-size: 12px;
   letter-spacing: 0.04em;
 }
 
 .quote-english {
   margin-top: 7px;
-  color: #555;
+  color: var(--secondary-text);
   font-size: 13px;
   line-height: 1.55;
 }
@@ -286,12 +286,12 @@
   gap: 12px;
   margin-top: 12px;
   padding: 12px 4px 0;
-  border-top: 1px solid #eee;
+  border-top: 1px solid var(--soft-border-color);
 }
 
 .proverb span {
   color: #fff;
-  background: #c8102e;
+  background: var(--fortune-badge);
   border-radius: 999px;
   padding: 4px 8px;
   font-family: "STSong", "Songti SC", serif;
@@ -300,7 +300,7 @@
 
 .proverb p {
   margin: 2px 0 0;
-  color: #555;
+  color: var(--secondary-text);
   font-family: "STSong", "Songti SC", "SimSun", serif;
   line-height: 1.65;
 }
@@ -320,7 +320,7 @@
   gap: 8px;
   padding: 0 18px;
   color: #fff;
-  background: #07c160;
+  background: var(--primary-button);
   border: 0;
   border-radius: 12px;
   font: inherit;
@@ -329,11 +329,11 @@
 }
 
 .share-button:hover {
-  background: #06a653;
+  background: var(--primary-button-hover);
 }
 
 .share-button:focus-visible {
-  outline: 3px solid rgba(7, 193, 96, 0.3);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
 }
 
@@ -344,14 +344,14 @@
 .share-status {
   min-height: 1.25em;
   margin: 0;
-  color: #888;
+  color: var(--muted-text);
   font-size: 13px;
 }
 
 .weather-panel {
   overflow: hidden;
   padding: 22px;
-  background: #fff;
+  background: var(--panel-background);
 }
 
 .weather-heading h2 {
@@ -371,7 +371,7 @@
   align-items: baseline;
   justify-content: center;
   padding-top: 30px;
-  color: #191919;
+  color: var(--primary-text);
   font-family: "STSong", "Songti SC", "SimSun", serif;
 }
 
@@ -395,18 +395,18 @@
 
 .weather-details div {
   padding: 12px;
-  background: #f7f7f7;
+  background: var(--surface-background);
   border-radius: 12px;
 }
 
 .weather-details dt {
-  color: #888;
+  color: var(--muted-text);
   font-size: 12px;
 }
 
 .weather-details dd {
   margin: 5px 0 0;
-  color: #191919;
+  color: var(--primary-text);
   font-size: 17px;
   font-weight: 800;
 }
@@ -420,12 +420,12 @@
   min-height: 170px;
   display: grid;
   place-items: center;
-  color: #888;
+  color: var(--muted-text);
   text-align: center;
 }
 
 .weather-error {
-  color: #c8102e;
+  color: var(--fortune-accent);
 }
 
 .location-search {
@@ -435,13 +435,14 @@
 }
 
 .location-search label {
-  color: #888;
+  color: var(--muted-text);
   font-size: 13px;
   font-weight: 700;
 }
 
 .location-search-controls {
   display: flex;
+  flex-direction: column;
   gap: 8px;
 }
 
@@ -450,21 +451,21 @@
   min-width: 0;
   min-height: 48px;
   padding: 10px 12px;
-  color: #191919;
-  background: #fff;
-  border: 1px solid #d9d9d9;
+  color: var(--primary-text);
+  background: var(--input-background);
+  border: 1px solid var(--input-border);
   border-radius: 12px;
   font: inherit;
   font-size: 16px;
 }
 
 .location-search input:focus-visible {
-  outline: 3px solid rgba(7, 193, 96, 0.3);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
 }
 
 .location-search-button {
-  flex: 0 0 auto;
+  width: 100%;
   min-height: 48px;
   display: flex;
   align-items: center;
@@ -472,7 +473,7 @@
   gap: 8px;
   padding: 0 16px;
   color: #fff;
-  background: #07c160;
+  background: var(--primary-button);
   border: 0;
   border-radius: 12px;
   box-shadow: 0 8px 18px rgba(7, 193, 96, 0.16);
@@ -482,7 +483,7 @@
 }
 
 .location-search-button:hover {
-  background: #06a653;
+  background: var(--primary-button-hover);
 }
 
 .location-search-button span {
@@ -542,12 +543,18 @@
   }
 
   .topbar {
+    flex-wrap: wrap;
     min-height: 68px;
     border-radius: 16px;
   }
 
   .topbar-time span {
     max-width: 120px;
+  }
+
+  .topbar {
+    gap: 8px;
+    padding: 10px;
   }
 
   .brand-seal {

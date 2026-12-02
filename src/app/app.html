@@ -7,9 +7,21 @@
         <h1>Fortune &amp; Time</h1>
       </div>
     </div>
-    <div class="topbar-time" aria-label="Current date and time">
-      <span>{{ clock.date() }}</span>
-      <strong>{{ clock.time() }}</strong>
+    <div class="topbar-actions">
+      <button
+        type="button"
+        class="theme-toggle"
+        [attr.aria-label]="darkMode() ? 'Light mode' : 'Dark mode'"
+        [attr.aria-pressed]="darkMode()"
+        (click)="toggleDarkMode()"
+      >
+        <span aria-hidden="true">{{ darkMode() ? '☀' : '☾' }}</span>
+        <span class="theme-toggle-label">{{ darkMode() ? 'Light mode' : 'Dark mode' }}</span>
+      </button>
+      <div class="topbar-time" aria-label="Current date and time">
+        <span>{{ clock.date() }}</span>
+        <strong>{{ clock.time() }}</strong>
+      </div>
     </div>
   </header>
 
@@ -83,6 +95,9 @@
         </div>
         <span class="weather-seal" aria-hidden="true">安</span>
       </div>
+      @if (weather.locationNotice()) {
+        <p class="location-notice" role="status">{{ weather.locationNotice() }}</p>
+      }
 
       @if (weather.loading()) {
         <p class="weather-state" role="status">Loading weather...</p>
@@ -116,6 +131,24 @@
             [value]="weatherLocation()"
             (input)="onWeatherLocationInput($event)"
           />
+          @if (weather.suggestions().length > 0) {
+            <ul class="location-suggestions" aria-label="Suggested locations">
+              @for (suggestion of weather.suggestions(); track suggestion.latitude + ',' + suggestion.longitude) {
+                <li>
+                  <button
+                    type="button"
+                    class="location-suggestion"
+                    (click)="selectWeatherLocation(suggestion)"
+                  >
+                    {{ suggestion.label }}
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+          @if (weather.suggestionError()) {
+            <p class="suggestion-error" role="status">{{ weather.suggestionError() }}</p>
+          }
           <button type="submit" class="location-search-button">
             <span aria-hidden="true">⌕</span>
             Search
