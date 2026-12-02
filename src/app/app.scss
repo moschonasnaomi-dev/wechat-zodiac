@@ -1,0 +1,586 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  color: #191919;
+  background: #ededed;
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.zodiac-shell {
+  min-height: 100vh;
+  padding: 18px;
+}
+
+.topbar {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1180px;
+  margin: 0 auto 18px;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  border-radius: 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.brand,
+.panel-heading,
+.weather-heading {
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  gap: 12px;
+}
+
+.brand-seal,
+.weather-seal,
+.animal-seal,
+.seal-mark {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #07c160;
+  border: 2px solid #06a653;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.55),
+    0 5px 12px rgba(7, 193, 96, 0.16);
+  font-family: "STSong", "Songti SC", "SimSun", serif;
+}
+
+.animal-seal,
+.seal-mark {
+  color: #fff;
+  background: #c8102e;
+  border-color: #d4af37;
+  box-shadow:
+    inset 0 0 0 2px rgba(212, 175, 55, 0.55),
+    0 5px 12px rgba(120, 26, 34, 0.16);
+}
+
+.weather-seal {
+  background: #07c160;
+  border-color: #fff;
+}
+
+.brand-seal {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  font-size: 27px;
+  transform: rotate(-2deg);
+}
+
+.brand-kicker,
+.eyebrow {
+  margin: 0 0 3px;
+  color: #078c48;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.brand h1,
+.panel-heading h2,
+.weather-heading h2 {
+  margin: 0;
+  color: #191919;
+  font-family: "STSong", "Songti SC", "SimSun", serif;
+}
+
+.brand h1 {
+  font-size: 21px;
+  letter-spacing: 0.02em;
+}
+
+.topbar-time {
+  display: grid;
+  justify-items: end;
+  color: #888;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.topbar-time strong {
+  color: #07a653;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.content-grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+.zodiac-panel,
+.weather-panel {
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  border-radius: 24px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.045);
+}
+
+.zodiac-panel {
+  padding: 22px;
+}
+
+.panel-heading,
+.weather-heading {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.panel-heading h2,
+.weather-heading h2 {
+  font-size: clamp(24px, 7vw, 34px);
+}
+
+.animal-seal {
+  width: 82px;
+  height: 82px;
+  flex: 0 0 82px;
+  border-radius: 50%;
+  text-align: center;
+  transform: rotate(3deg);
+}
+
+.animal-seal span {
+  margin-bottom: -8px;
+  font-size: 38px;
+  line-height: 1;
+}
+
+.animal-seal small {
+  color: #fff;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.birthday-field {
+  display: grid;
+  gap: 8px;
+  margin: 22px 0 14px;
+}
+
+.birthday-field label {
+  color: #888;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.birthday-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  color: #191919;
+  background: #fff;
+  border: 1px solid #d9d9d9;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 16px;
+}
+
+.birthday-field input:focus-visible,
+.location-search-button:focus-visible {
+  outline: 3px solid rgba(7, 193, 96, 0.3);
+  outline-offset: 3px;
+}
+
+.attribute-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.attribute-grid article {
+  min-height: 82px;
+  display: grid;
+  align-content: center;
+  gap: 7px;
+  padding: 12px;
+  background: #f7f7f7;
+  border: 1px solid #eee;
+  border-radius: 14px;
+}
+
+.attribute-label {
+  color: #888;
+  font-family: "STSong", "Songti SC", serif;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+
+.attribute-grid strong {
+  color: #191919;
+  font-size: 15px;
+}
+
+.wisdom-card {
+  position: relative;
+  margin: 14px 0 0;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  min-height: 132px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 16px;
+}
+
+.seal-mark {
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
+  font-size: 28px;
+  transform: rotate(-4deg);
+}
+
+.quote-chinese,
+.quote-pinyin,
+.quote-english {
+  margin: 0;
+}
+
+.quote-chinese {
+  color: #c8102e;
+  font-family: "STSong", "Songti SC", "SimSun", serif;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.quote-pinyin {
+  margin-top: 4px;
+  color: #888;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.quote-english {
+  margin-top: 7px;
+  color: #555;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.proverb {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 12px 4px 0;
+  border-top: 1px solid #eee;
+}
+
+.proverb span {
+  color: #fff;
+  background: #c8102e;
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-family: "STSong", "Songti SC", serif;
+  font-size: 11px;
+}
+
+.proverb p {
+  margin: 2px 0 0;
+  color: #555;
+  font-family: "STSong", "Songti SC", "SimSun", serif;
+  line-height: 1.65;
+}
+
+.share-actions {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.share-button {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 18px;
+  color: #fff;
+  background: #07c160;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.share-button:hover {
+  background: #06a653;
+}
+
+.share-button:focus-visible {
+  outline: 3px solid rgba(7, 193, 96, 0.3);
+  outline-offset: 3px;
+}
+
+.share-button span {
+  font-size: 19px;
+}
+
+.share-status {
+  min-height: 1.25em;
+  margin: 0;
+  color: #888;
+  font-size: 13px;
+}
+
+.weather-panel {
+  overflow: hidden;
+  padding: 22px;
+  background: #fff;
+}
+
+.weather-heading h2 {
+  font-size: 27px;
+}
+
+.weather-seal {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 24px;
+}
+
+.temperature {
+  min-height: 170px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  padding-top: 30px;
+  color: #191919;
+  font-family: "STSong", "Songti SC", "SimSun", serif;
+}
+
+.temperature strong {
+  font-size: clamp(76px, 24vw, 112px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.temperature span {
+  margin-left: 6px;
+  font-size: 24px;
+}
+
+.weather-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.weather-details div {
+  padding: 12px;
+  background: #f7f7f7;
+  border-radius: 12px;
+}
+
+.weather-details dt {
+  color: #888;
+  font-size: 12px;
+}
+
+.weather-details dd {
+  margin: 5px 0 0;
+  color: #191919;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.weather-details small {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.weather-state {
+  min-height: 170px;
+  display: grid;
+  place-items: center;
+  color: #888;
+  text-align: center;
+}
+
+.weather-error {
+  color: #c8102e;
+}
+
+.location-search {
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.location-search label {
+  color: #888;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.location-search-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.location-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 12px;
+  color: #191919;
+  background: #fff;
+  border: 1px solid #d9d9d9;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 16px;
+}
+
+.location-search input:focus-visible {
+  outline: 3px solid rgba(7, 193, 96, 0.3);
+  outline-offset: 3px;
+}
+
+.location-search-button {
+  flex: 0 0 auto;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  color: #fff;
+  background: #07c160;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 8px 18px rgba(7, 193, 96, 0.16);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.location-search-button:hover {
+  background: #06a653;
+}
+
+.location-search-button span {
+  font-size: 20px;
+}
+
+@media (min-width: 760px) {
+  .zodiac-shell {
+    padding: 28px;
+  }
+
+  .topbar {
+    margin-bottom: 22px;
+  }
+
+  .content-grid {
+    grid-template-columns: minmax(0, 1.8fr) minmax(280px, 0.72fr);
+  }
+
+  .zodiac-panel,
+  .weather-panel {
+    padding: 30px;
+  }
+
+  .attribute-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .birthday-field {
+    grid-template-columns: 180px minmax(220px, 330px);
+    align-items: center;
+  }
+
+  .birthday-field label {
+    font-size: 14px;
+  }
+
+  .wisdom-card {
+    grid-template-columns: 64px minmax(0, 1fr);
+    min-height: 148px;
+  }
+
+  .seal-mark {
+    width: 64px;
+    height: 64px;
+    font-size: 34px;
+  }
+
+  .weather-panel {
+    min-height: 520px;
+  }
+}
+
+@media (max-width: 420px) {
+  .zodiac-shell {
+    padding: 10px;
+  }
+
+  .topbar {
+    min-height: 68px;
+    border-radius: 16px;
+  }
+
+  .topbar-time span {
+    max-width: 120px;
+  }
+
+  .brand-seal {
+    width: 42px;
+    height: 42px;
+  }
+
+  .brand h1 {
+    font-size: 17px;
+  }
+
+  .zodiac-panel,
+  .weather-panel {
+    border-radius: 18px;
+    padding: 16px;
+  }
+
+  .animal-seal {
+    width: 68px;
+    height: 68px;
+    flex-basis: 68px;
+  }
+
+  .animal-seal span {
+    font-size: 31px;
+  }
+
+  .wisdom-card {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+
+  .seal-mark {
+    width: 44px;
+    height: 44px;
+  }
+}

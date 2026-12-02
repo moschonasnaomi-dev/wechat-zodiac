@@ -1,50 +1,127 @@
-<main>
-  <h1>Raw Flow Check</h1>
+<main class="zodiac-shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-seal" aria-hidden="true">福</span>
+      <div>
+        <p class="brand-kicker">生肖流光</p>
+        <h1>Fortune &amp; Time</h1>
+      </div>
+    </div>
+    <div class="topbar-time" aria-label="Current date and time">
+      <span>{{ clock.date() }}</span>
+      <strong>{{ clock.time() }}</strong>
+    </div>
+  </header>
 
-  <section>
-    <h2>Zodiac</h2>
-    <label for="birthday">Birthday:</label>
-    <input
-      id="birthday"
-      type="date"
-      [value]="zodiac.birthday()"
-      (change)="onBirthdayChange($event)"
-    />
+  <div class="content-grid">
+    <section class="zodiac-panel" aria-labelledby="zodiac-heading">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">生肖命盘 · Chinese Zodiac</p>
+          <h2 id="zodiac-heading">Your Lunar Guide</h2>
+        </div>
+        <div class="animal-seal" aria-label="{{ zodiac.animal() }} zodiac seal">
+          <span>{{ zodiac.chineseName() }}</span>
+          <small>{{ zodiac.animal() }}</small>
+        </div>
+      </div>
 
-    <ul>
-      <li>Selected birthday: {{ zodiac.birthday() }}</li>
-      <li>Zodiac year: {{ zodiac.birthYear() ?? '—' }}</li>
-      <li>Animal: {{ zodiac.animal() }}</li>
-      <li>Element: {{ zodiac.element() }}</li>
-      <li>Yin / Yang: {{ zodiac.yinYang() }}</li>
-      <li>Chinese name: {{ zodiac.chineseName() }}</li>
-    </ul>
-    <blockquote>
-      <p>{{ zodiac.quote().chinese }}</p>
-      <p>{{ zodiac.quote().pinyin }}</p>
-      <p>{{ zodiac.quote().english }}</p>
-    </blockquote>
-    <p>Proverb: {{ zodiac.proverb() }}</p>
-  </section>
+      <div class="birthday-field">
+        <label for="birthday">Birthday</label>
+        <input
+          id="birthday"
+          type="date"
+          [value]="zodiac.birthday()"
+          (change)="onBirthdayChange($event)"
+        />
+      </div>
 
-  <section>
-    <h2>Clock</h2>
-    <p>{{ clock.date() }} - {{ clock.time() }}</p>
-  </section>
+      <div class="attribute-grid" aria-label="Zodiac attributes">
+        <article>
+          <span class="attribute-label">Zodiac</span>
+          <strong>{{ zodiac.animal() }}</strong>
+        </article>
+        <article>
+          <span class="attribute-label">Element</span>
+          <strong>{{ zodiac.element() }}</strong>
+        </article>
+        <article>
+          <span class="attribute-label">Yin / Yang</span>
+          <strong>{{ zodiac.yinYang() }}</strong>
+        </article>
+        <article>
+          <span class="attribute-label">Lunar year</span>
+          <strong>{{ zodiac.birthYear() ?? '—' }}</strong>
+        </article>
+      </div>
 
-  <section>
-    <h2>Weather ({{ weather.location() }})</h2>
-    @if (weather.loading()) {
-      <p>Loading weather...</p>
-    } @else if (weather.error()) {
-      <p>{{ weather.error() }}</p>
-    } @else {
-      <ul>
-        <li>Temperature: {{ weather.temperature() }} °C</li>
-        <li>Wind speed: {{ weather.windSpeed() }} km/h</li>
-        <li>Weather code: {{ weather.weatherCode() }}</li>
-      </ul>
-    }
-    <button type="button" (click)="refreshWeather()">Refresh weather</button>
-  </section>
+      <blockquote class="wisdom-card">
+        <div class="seal-mark" aria-hidden="true">吉</div>
+        <div>
+          <p class="quote-english">{{ zodiac.quote().english }}</p>
+        </div>
+      </blockquote>
+
+      <div class="proverb">
+        <span>Proverb</span>
+        <p>{{ zodiac.proverb() }}</p>
+      </div>
+      <div class="share-actions">
+        <button type="button" class="share-button" (click)="shareZodiac()">
+          <span aria-hidden="true">↗</span>
+          Share my zodiac
+        </button>
+        <p class="share-status" aria-live="polite">{{ shareStatus() }}</p>
+      </div>
+    </section>
+
+    <aside class="weather-panel" aria-labelledby="weather-heading">
+      <div class="weather-heading">
+        <div>
+          <p class="eyebrow">实时天气 · Live Weather</p>
+          <h2 id="weather-heading">{{ weather.location() }}</h2>
+        </div>
+        <span class="weather-seal" aria-hidden="true">安</span>
+      </div>
+
+      @if (weather.loading()) {
+        <p class="weather-state" role="status">Loading weather...</p>
+      } @else if (weather.error()) {
+        <p class="weather-state weather-error" role="alert">{{ weather.error() }}</p>
+      } @else {
+        <div class="temperature">
+          <strong>{{ weather.temperature() ?? '—' }}</strong>
+          <span>°C</span>
+        </div>
+        <dl class="weather-details">
+          <div>
+            <dt>Wind speed</dt>
+            <dd>{{ weather.windSpeed() ?? '—' }} <small>km/h</small></dd>
+          </div>
+          <div>
+            <dt>Weather code</dt>
+            <dd>{{ weather.weatherCode() ?? '—' }}</dd>
+          </div>
+        </dl>
+      }
+
+      <form class="location-search" (submit)="searchWeatherLocation($event)">
+        <label for="weather-location">Change location</label>
+        <div class="location-search-controls">
+          <input
+            id="weather-location"
+            type="search"
+            autocomplete="address-level2"
+            placeholder="Enter a city"
+            [value]="weatherLocation()"
+            (input)="onWeatherLocationInput($event)"
+          />
+          <button type="submit" class="location-search-button">
+            <span aria-hidden="true">⌕</span>
+            Search
+          </button>
+        </div>
+      </form>
+    </aside>
+  </div>
 </main>
