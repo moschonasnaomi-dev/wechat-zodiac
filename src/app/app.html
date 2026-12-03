@@ -116,15 +116,22 @@
         <p class="location-notice" role="status">{{ weather.locationNotice() }}</p>
       }
 
-      @if (weather.loading()) {
+      @if (weather.isLoading()) {
         <p class="weather-state" role="status">Loading weather...</p>
       } @else if (weather.error()) {
         <p class="weather-state weather-error" role="alert">{{ weather.error() }}</p>
       } @else {
         <div class="temperature">
-          <strong>{{ weather.temperature() ?? '—' }}</strong>
-          <span>°C</span>
+          <div class="temperature-reading">
+            <strong>{{ weather.temperature() ?? '—' }}</strong>
+            <span>°C</span>
+          </div>
+          <span class="weather-icon" aria-hidden="true">{{ weather.weather().description.icon }}</span>
         </div>
+        <p class="weather-condition">
+          {{ weather.weather().description.chinese }}
+          {{ weather.weather().description.condition }}
+        </p>
         <dl class="weather-details">
           <div>
             <dt>Wind speed</dt>

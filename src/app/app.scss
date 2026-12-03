@@ -125,6 +125,10 @@
   gap: 18px;
 }
 
+.content-grid > * {
+  min-width: 0;
+}
+
 .zodiac-panel,
 .weather-panel {
   background: var(--panel-background);
@@ -198,6 +202,50 @@
 .location-search-button:focus-visible {
   outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
+}
+
+.birthday-controls {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: 8px;
+}
+
+.birthday-controls button,
+.quote-button {
+  border: 1px solid var(--border-color);
+  color: var(--primary-button-hover);
+  background: var(--input-background);
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.birthday-controls button {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.birthday-controls button:hover,
+.quote-button:hover { background: var(--panel-background); transform: translateY(-1px); }
+
+.birthday-controls button:focus-visible,
+.quote-button:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.quote-button {
+  min-height: 42px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
 }
 
 .attribute-grid {
@@ -350,8 +398,13 @@
 
 .weather-panel {
   overflow: hidden;
+  overflow-wrap: anywhere;
   padding: 22px;
   background: var(--panel-background);
+}
+
+.weather-heading > div {
+  min-width: 0;
 }
 
 .weather-heading h2 {
@@ -368,22 +421,43 @@
 .temperature {
   min-height: 170px;
   display: flex;
-  align-items: baseline;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
   padding-top: 30px;
   color: var(--primary-text);
   font-family: "STSong", "Songti SC", "SimSun", serif;
 }
 
-.temperature strong {
-  font-size: clamp(76px, 24vw, 112px);
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
+.temperature-reading {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
 }
 
-.temperature span {
+.temperature-reading strong {
+  font-size: clamp(56px, 20vw, 96px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.temperature-reading span {
   margin-left: 6px;
   font-size: 24px;
+}
+
+.temperature .weather-icon {
+  margin-left: 10px;
+  font-size: 28px;
+  transform: translateY(8px);
+}
+
+.weather-condition {
+  margin: 0 0 18px;
+  color: var(--muted-text);
+  text-align: center;
+  font-weight: 700;
 }
 
 .weather-details {
