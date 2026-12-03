@@ -2,8 +2,11 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { ZodiacService } from './services/zodiac';
 import { ClockService } from './services/clock';
 import { WeatherLocation, WeatherService } from './services/weather';
+import { ShareService } from './services/share';
+import { ShareSheet } from './components/share-sheet/share-sheet';
 
 @Component({
+  imports: [ShareSheet],
   selector: 'app-root',
   templateUrl: './app.html',
   styleUrl: './app.scss',
@@ -15,9 +18,10 @@ export class App implements OnInit {
   protected readonly zodiac = inject(ZodiacService);
   protected readonly clock = inject(ClockService);
   protected readonly weather = inject(WeatherService);
-  protected readonly shareStatus = signal('');
+  protected readonly share = inject(ShareService);
   protected readonly weatherLocation = signal('');
   protected readonly darkMode = signal(false);
+  protected readonly shareSheetOpen = signal(false);
 
   ngOnInit(): void {
     this.weather.loadCurrentLocation();
@@ -30,6 +34,14 @@ export class App implements OnInit {
   onBirthdayChange(event: Event): void {
     const value = (event.target as HTMLInputElement).value;
     this.zodiac.setBirthday(value);
+  }
+
+  stepZodiacYear(delta: 1 | -1): void {
+    this.zodiac.stepYear(delta);
+  }
+
+  nextZodiacQuote(): void {
+    this.zodiac.nextRandomQuote();
   }
 
   onWeatherLocationInput(event: Event): void {
@@ -49,32 +61,6 @@ export class App implements OnInit {
   }
 
   async shareZodiac(): Promise<void> {
-    const shareUrl = new URL(window.location.href);
-    shareUrl.searchParams.set('birthday', this.zodiac.birthday());
-
-    // Use native sharing when available, otherwise fall back to the clipboard.
-    const shareData: ShareData = {
-      title: `My Chinese Zodiac: ${this.zodiac.animal()}`,
-      text: `Discover my Chinese zodiac reading: ${this.zodiac.animal()}, ${this.zodiac.element()}.`,
-      url: shareUrl.toString(),
-    };
-
-    try {
-      if (navigator.share) {
-        await navigator.share(shareData);
-        this.shareStatus.set('Your zodiac link is ready to share.');
-      } else {
-        await navigator.clipboard.writeText(shareUrl.toString());
-        this.shareStatus.set('Your zodiac link has been copied.');
-      }
-    } catch (error: unknown) {
-      if (error instanceof DOMException && error.name === 'AbortError') {
-        this.shareStatus.set('Sharing was cancelled.');
-        return;
-      }
-
-      this.shareStatus.set('Unable to share or copy the link. Please copy it from the address bar.');
-      console.error('Could not share zodiac link.', error);
-    }
+    this.shareSheetOpen.set(true);
   }
 }

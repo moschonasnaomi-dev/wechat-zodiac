@@ -19,6 +19,7 @@
         <span class="theme-toggle-label">{{ darkMode() ? 'Light mode' : 'Dark mode' }}</span>
       </button>
       <div class="topbar-time" aria-label="Current date and time">
+        <span>{{ clock.greeting() }}</span>
         <span>{{ clock.date() }}</span>
         <strong>{{ clock.time() }}</strong>
       </div>
@@ -40,12 +41,16 @@
 
       <div class="birthday-field">
         <label for="birthday">Birthday</label>
-        <input
-          id="birthday"
-          type="date"
-          [value]="zodiac.birthday()"
-          (change)="onBirthdayChange($event)"
-        />
+        <div class="birthday-controls">
+          <button type="button" (click)="stepZodiacYear(-1)" aria-label="Previous birth year">−</button>
+          <input
+            id="birthday"
+            type="date"
+            [value]="zodiac.birthday()"
+            (change)="onBirthdayChange($event)"
+          />
+          <button type="button" (click)="stepZodiacYear(1)" aria-label="Next birth year">+</button>
+        </div>
       </div>
 
       <div class="attribute-grid" aria-label="Zodiac attributes">
@@ -55,11 +60,11 @@
         </article>
         <article>
           <span class="attribute-label">Element</span>
-          <strong>{{ zodiac.element() }}</strong>
+          <strong>{{ zodiac.elementHanzi() }} {{ zodiac.element() }}</strong>
         </article>
         <article>
           <span class="attribute-label">Yin / Yang</span>
-          <strong>{{ zodiac.yinYang() }}</strong>
+          <strong>{{ zodiac.force() }}</strong>
         </article>
         <article>
           <span class="attribute-label">Lunar year</span>
@@ -74,6 +79,18 @@
         </div>
       </blockquote>
 
+      <div class="zodiac-profile" aria-label="Zodiac profile">
+        <p><strong>{{ zodiac.chineseName() }} {{ zodiac.pinyin() }}</strong> — {{ zodiac.traits() }}</p>
+        <p>Lucky numbers: {{ zodiac.luckyNumbers().join(', ') }}</p>
+        <p>{{ zodiac.forceDescription() }}</p>
+        <blockquote>
+          <p>{{ zodiac.currentQuote().chinese }}</p>
+          <small>{{ zodiac.currentQuote().pinyin }}</small>
+          <p>{{ zodiac.currentQuote().english }}</p>
+        </blockquote>
+        <button type="button" class="quote-button" (click)="nextZodiacQuote()">Next insight</button>
+      </div>
+
       <div class="proverb">
         <span>Proverb</span>
         <p>{{ zodiac.proverb() }}</p>
@@ -83,7 +100,7 @@
           <span aria-hidden="true">↗</span>
           Share my zodiac
         </button>
-        <p class="share-status" aria-live="polite">{{ shareStatus() }}</p>
+        <p class="share-status" aria-live="polite">{{ share.status() }}</p>
       </div>
     </section>
 
@@ -158,3 +175,8 @@
     </aside>
   </div>
 </main>
+
+<app-share-sheet
+  [open]="shareSheetOpen()"
+  (closed)="shareSheetOpen.set(false)"
+/>
