@@ -52,6 +52,7 @@ export class App implements OnInit {
     const shareUrl = new URL(window.location.href);
     shareUrl.searchParams.set('birthday', this.zodiac.birthday());
 
+    // Use native sharing when available, otherwise fall back to the clipboard.
     const shareData: ShareData = {
       title: `My Chinese Zodiac: ${this.zodiac.animal()}`,
       text: `Discover my Chinese zodiac reading: ${this.zodiac.animal()}, ${this.zodiac.element()}.`,
