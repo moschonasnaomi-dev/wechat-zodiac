@@ -10,7 +10,29 @@ const ANIMALS = [
   'Horse', 'Goat', 'Monkey', 'Rooster', 'Dog', 'Pig',
 ] as const;
 
-const ELEMENTS = ['Wood', 'Fire', 'Earth', 'Metal', 'Water'] as const;
+const ELEMENTS = ['Metal', 'Water', 'Wood', 'Fire', 'Earth'] as const;
+
+export interface ZodiacProfile {
+  chineseName: string;
+  pinyin: string;
+  traits: string;
+  luckyNumbers: number[];
+}
+
+const ZODIAC_PROFILES: Record<(typeof ANIMALS)[number], ZodiacProfile> = {
+  Rat: { chineseName: '鼠', pinyin: 'Shǔ', traits: 'Quick, clever, and resourceful', luckyNumbers: [2, 3] },
+  Ox: { chineseName: '牛', pinyin: 'Niú', traits: 'Patient, dependable, and strong', luckyNumbers: [1, 9] },
+  Tiger: { chineseName: '虎', pinyin: 'Hǔ', traits: 'Brave, confident, and passionate', luckyNumbers: [1, 3, 4] },
+  Rabbit: { chineseName: '兔', pinyin: 'Tù', traits: 'Gentle, thoughtful, and diplomatic', luckyNumbers: [3, 4, 6] },
+  Dragon: { chineseName: '龙', pinyin: 'Lóng', traits: 'Ambitious, energetic, and charismatic', luckyNumbers: [1, 6, 7] },
+  Snake: { chineseName: '蛇', pinyin: 'Shé', traits: 'Wise, graceful, and intuitive', luckyNumbers: [2, 8, 9] },
+  Horse: { chineseName: '马', pinyin: 'Mǎ', traits: 'Energetic, independent, and warm', luckyNumbers: [2, 3, 7] },
+  Goat: { chineseName: '羊', pinyin: 'Yáng', traits: 'Creative, kind, and peace-loving', luckyNumbers: [2, 7] },
+  Monkey: { chineseName: '猴', pinyin: 'Hóu', traits: 'Curious, adaptable, and inventive', luckyNumbers: [1, 7, 8] },
+  Rooster: { chineseName: '鸡', pinyin: 'Jī', traits: 'Honest, punctual, and observant', luckyNumbers: [5, 7, 8] },
+  Dog: { chineseName: '狗', pinyin: 'Gǒu', traits: 'Loyal, sincere, and protective', luckyNumbers: [3, 4, 9] },
+  Pig: { chineseName: '猪', pinyin: 'Zhū', traits: 'Kind, generous, and optimistic', luckyNumbers: [2, 5, 8] },
+};
 
 const LUNAR_NEW_YEAR = {
   1999: '1999-02-16', 2000: '2000-02-05', 2001: '2001-01-24',
@@ -117,12 +139,15 @@ const ANIMAL_CHINESE_NAMES: Record<(typeof ANIMALS)[number], string> = {
 export class ZodiacService {
   private readonly router = inject(Router);
 
-  // Source signal — initialized from ?birthday=YYYY-MM-DD if present
-  private readonly _birthday = signal<string>(this.readBirthdayFromUrl());
-  readonly birthday = this._birthday.asReadonly();
+  // Source signals initialized from the shareable URL.
+  private readonly _birthDate = signal<string>(this.readBirthDateFromUrl());
+  private readonly _quoteIndex = signal<number>(this.readQuoteIndexFromUrl());
+  readonly birthDate = this._birthDate.asReadonly();
+  readonly quoteIndex = this._quoteIndex.asReadonly();
+  readonly birthday = this.birthDate;
 
   readonly birthYear = computed<number | null>(() => {
-    const value = this._birthday();
+    const value = this._birthDate();
     if (!this.isValidBirthday(value)) return null;
 
     const calendarYear = Number(value.slice(0, 4));
@@ -139,8 +164,20 @@ export class ZodiacService {
 
   readonly chineseName = computed<string>(() => {
     const animal = this.animal();
-    return ANIMAL_CHINESE_NAMES[animal as (typeof ANIMALS)[number]] ?? '—';
+    return ZODIAC_PROFILES[animal as (typeof ANIMALS)[number]]?.chineseName ?? '—';
   });
+
+  readonly pinyin = computed<string>(() =>
+    ZODIAC_PROFILES[this.animal() as (typeof ANIMALS)[number]]?.pinyin ?? '—'
+  );
+
+  readonly traits = computed<string>(() =>
+    ZODIAC_PROFILES[this.animal() as (typeof ANIMALS)[number]]?.traits ?? '—'
+  );
+
+  readonly luckyNumbers = computed<number[]>(() =>
+    ZODIAC_PROFILES[this.animal() as (typeof ANIMALS)[number]]?.luckyNumbers ?? []
+  );
 
   readonly animal = computed<string>(() => {
     const year = this.birthYear();
@@ -153,15 +190,40 @@ export class ZodiacService {
   readonly element = computed<string>(() => {
     const year = this.birthYear();
     if (year === null) return '—';
-    // Heavenly stems repeat every 10 years; two consecutive years share an element.
-    const stemIndex = (((year - 4) % 10) + 10) % 10;
-    return ELEMENTS[Math.floor(stemIndex / 2)];
+    // The birth year's final digit determines its Heavenly Stem element.
+    const lastDigit = ((year % 10) + 10) % 10;
+    if (lastDigit === 0 || lastDigit === 1) return 'Metal';
+    if (lastDigit === 2 || lastDigit === 3) return 'Water';
+    if (lastDigit === 4 || lastDigit === 5) return 'Wood';
+    if (lastDigit === 6 || lastDigit === 7) return 'Fire';
+    return 'Earth';
+  });
+
+  readonly elementHanzi = computed<string>(() => {
+    const elements: Record<string, string> = {
+      Metal: '金', Water: '水', Wood: '木', Fire: '火', Earth: '土',
+    };
+    return elements[this.element()] ?? '—';
   });
 
   readonly yinYang = computed<'Yin' | 'Yang' | '—'>(() => {
     const year = this.birthYear();
     if (year === null) return '—';
     return year % 2 === 0 ? 'Yang' : 'Yin';
+  });
+
+  readonly force = computed<'阴 Yin' | '阳 Yang' | '—'>(() => {
+    const year = this.birthYear();
+    if (year === null) return '—';
+    return year % 2 === 0 ? '阳 Yang' : '阴 Yin';
+  });
+
+  readonly forceDescription = computed<string>(() => {
+    if (this.force() === '—') return 'Choose a valid birthday.';
+    const isYang = this.force().includes('Yang');
+    return isYang
+      ? `${this.element()} energy is expressed outwardly with confidence and initiative.`
+      : `${this.element()} energy is expressed quietly through reflection and careful timing.`;
   });
 
   readonly quote = computed<ZodiacQuote>(() => {
@@ -181,19 +243,72 @@ export class ZodiacService {
   readonly chineseQuote = computed<string>(() => this.quote().chinese);
   readonly englishQuote = computed<string>(() => this.quote().english);
 
-  setBirthday(date: string): void {
+  readonly currentQuote = computed<ZodiacQuote>(() => {
+    const wisdom = this.quote();
+    const elementQuotes: Record<string, ZodiacQuote> = {
+      Wood: { chinese: '青出于蓝而胜于蓝', pinyin: 'qīng chữ yú lán ér shèng yú lán', english: 'Growth comes from building beyond those who taught you.' },
+      Fire: { chinese: '星星之火可以燎原', pinyin: 'xīngxīng zhī huǒ kě yǐ liáo yuán', english: 'Small courage and momentum can create lasting change.' },
+      Earth: { chinese: '厚积薄发', pinyin: 'hòu jī bó fā', english: 'Patient preparation makes success ready to emerge.' },
+      Metal: { chinese: '百炼成钢', pinyin: 'bǎi liàn chéng gāng', english: 'Repeated effort reveals your strongest qualities.' },
+      Water: { chinese: '上善若水', pinyin: 'shàng shàn ruò shuǐ', english: 'Adaptability and wisdom flow around every obstacle.' },
+    };
+    const quotes = [wisdom, elementQuotes[this.element()]].filter(
+      (item): item is ZodiacQuote => Boolean(item),
+    );
+    return quotes[((this._quoteIndex() % quotes.length) + quotes.length) % quotes.length];
+  });
+
+  setBirthDate(date: string, updateUrl = true): void {
     if (!this.isValidBirthday(date)) return;
-    this._birthday.set(date);
-    this.router.navigate([], {
-      queryParams: { birthday: date },
-      queryParamsHandling: 'merge',
-    });
+    this._birthDate.set(date);
+    this._quoteIndex.set(0);
+    if (updateUrl) {
+      const year = this.birthYear();
+      const q = year === null
+        ? 1
+        : (((year - 4) % 12) + 12) % 12 + 1;
+      this.router.navigate([], {
+        queryParams: { bday: date, q, birthday: null },
+        queryParamsHandling: 'merge',
+        replaceUrl: true,
+      });
+    }
   }
 
-  private readBirthdayFromUrl(): string {
+  setBirthday(date: string, updateUrl = true): void {
+    this.setBirthDate(date, updateUrl);
+  }
+
+  stepYear(delta: 1 | -1): void {
+    const [year, month, day] = this._birthDate().split('-').map(Number);
+    if (!year) return;
+    const next = new Date(Date.UTC(year + delta, month - 1, day));
+    if (next.getUTCMonth() !== month - 1) return;
+    this.setBirthDate(next.toISOString().slice(0, 10));
+  }
+
+  nextRandomQuote(): void {
+    const count = 2;
+    let next = this._quoteIndex();
+    if (count > 1) {
+      do {
+        next = Math.floor(Math.random() * count);
+      } while (next === this._quoteIndex());
+    }
+    this._quoteIndex.set(next);
+  }
+
+  private readBirthDateFromUrl(): string {
     if (typeof window === 'undefined') return '2000-01-01';
-    const param = new URLSearchParams(window.location.search).get('birthday');
+    const params = new URLSearchParams(window.location.search);
+    const param = params.get('bday') ?? params.get('birthday');
     return param && this.isValidBirthday(param) ? param : '2000-01-01';
+  }
+
+  private readQuoteIndexFromUrl(): number {
+    if (typeof window === 'undefined') return 0;
+    const value = Number(new URLSearchParams(window.location.search).get('q'));
+    return Number.isInteger(value) && value >= 0 ? value : 0;
   }
 
   private isValidBirthday(value: string): boolean {
