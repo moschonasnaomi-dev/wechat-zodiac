@@ -1,59 +1,58 @@
-# WechatZodiac
+# Fortune & Time
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+A standalone Angular app that combines a Chinese zodiac reading, a live clock, and current weather in a WeChat-inspired interface.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- **Chinese zodiac reading:** Enter a birthday to see the lunar zodiac year, animal, Chinese name, Pinyin, traits, lucky numbers, element, and Yin/Yang force.
+- **Lunar New Year handling:** Uses a date lookup for 1999–2030 and an approximate February boundary for years outside that range.
+- **Zodiac insights:** Browse animal proverbs and switch between animal- and element-related insights.
+- **Shareable readings:** Open the share sheet to copy a link, use native device sharing, or share through WhatsApp, X, and LinkedIn. Links use query parameters on the root page, for example `/?bday=2002-05-14&q=3`.
+- **Live clock:** Shows the current local date and time with a greeting that changes throughout the day.
+- **Weather:** Loads local weather using browser geolocation when available, with Amsterdam as the default. Search for another city and choose from suggestions.
+- **Weather details:** Displays temperature, wind speed, and a condition label, Chinese description, and icon based on the Open-Meteo weather code.
+- **Theme toggle:** Switch between light and dark themes.
 
-```bash
-ng serve
-```
+Weather forecasts and city search use the public Open-Meteo APIs. Reverse geocoding uses OpenStreetMap's Nominatim service. No API keys or application backend are required. Weather and geolocation features need an internet connection; browser geolocation also requires permission and a secure context.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Requirements
 
-## Code scaffolding
+- Node.js compatible with the project's Angular CLI version
+- npm
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Install dependencies:
 
 ```bash
-ng build
+npm install
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Run locally
 
 ```bash
-ng test
+npm start
 ```
 
-## Running end-to-end tests
+Open `http://localhost:4200/`. The development server reloads when source files change.
 
-For end-to-end (e2e) testing, run:
+## Build
 
 ```bash
-ng e2e
+npm run build
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+The production build is written to `dist/wechat-zodiac/`.
 
-## Additional Resources
+## Tests
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Run the unit tests with Vitest through Angular CLI:
+
+```bash
+npm test -- --watch=false
+```
+
+## Project scripts
+
+- `npm start` — start the Angular development server
+- `npm run build` — create a production build
+- `npm run watch` — rebuild when source files change
+- `npm test` — run unit tests
