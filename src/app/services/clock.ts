@@ -1,7 +1,3 @@
-import { Service } from '@angular/core';
-
-@Service()
-export class Clock {}
 import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
 
 @Injectable({ providedIn: 'root' })
@@ -27,6 +23,13 @@ export class ClockService {
       day: 'numeric',
     })
   );
+
+  readonly greeting = computed(() => {
+    const hour = this._now().getHours();
+    if (hour < 12) return '早上好 Good morning';
+    if (hour < 18) return '下午好 Good afternoon';
+    return '晚上好 Good evening';
+  });
 
   constructor() {
     // Keep the displayed time reactive, and stop the interval with the service lifecycle.
