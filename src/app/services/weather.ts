@@ -1,8 +1,4 @@
-import { Service } from '@angular/core';
-
-@Service()
-export class Weather {}
-import { DestroyRef, Injectable, inject, signal } from '@angular/core';
+import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subscription, timer } from 'rxjs';
@@ -23,6 +19,12 @@ export interface WeatherLocation {
   country?: string;
   admin1?: string;
   label: string;
+}
+
+export interface WeatherDescription {
+  condition: string;
+  chinese: string;
+  icon: string;
 }
 
 interface GeocodingResponse {
@@ -62,17 +64,41 @@ export class WeatherService {
   private readonly _locationNotice = signal<string | null>(null);
 
   readonly location = this._location.asReadonly();
+  readonly selectedCity = this.location;
   readonly temperature = this._temperature.asReadonly();
   readonly windSpeed = this._windSpeed.asReadonly();
   readonly weatherCode = this._weatherCode.asReadonly();
   readonly loading = this._loading.asReadonly();
+  readonly isLoading = this.loading;
   readonly error = this._error.asReadonly();
   readonly suggestions = this._suggestions.asReadonly();
   readonly suggestionError = this._suggestionError.asReadonly();
   readonly locationNotice = this._locationNotice.asReadonly();
 
+  readonly weather = computed(() => ({
+    temperature: this._temperature(),
+    windSpeed: this._windSpeed(),
+    code: this._weatherCode(),
+    description: this.describeWeatherCode(this._weatherCode()),
+  }));
+
   constructor() {
     this.loadWeather(52.3676, 4.9041, 'Amsterdam');
+  }
+
+  describeWeatherCode(code: number | null): WeatherDescription {
+    if (code === 0) return { condition: 'Clear', chinese: '晴', icon: '☀' };
+    if (code === 1) return { condition: 'Mostly clear', chinese: '晴朗', icon: '🌤' };
+    if (code === 2) return { condition: 'Partly cloudy', chinese: '多云', icon: '⛅' };
+    if (code === 3) return { condition: 'Overcast', chinese: '阴', icon: '☁' };
+    if ([45, 48].includes(code ?? -1)) return { condition: 'Fog', chinese: '雾', icon: '🌫' };
+    if ([51, 53, 55, 56, 57].includes(code ?? -1)) return { condition: 'Drizzle', chinese: '毛毛雨', icon: '🌦' };
+    if ([61, 63, 65, 66, 67].includes(code ?? -1)) return { condition: 'Rain', chinese: '雨', icon: '🌧' };
+    if ([71, 73, 75, 77].includes(code ?? -1)) return { condition: 'Snow', chinese: '雪', icon: '❄' };
+    if ([80, 81, 82].includes(code ?? -1)) return { condition: 'Rain showers', chinese: '阵雨', icon: '🌦' };
+    if ([85, 86].includes(code ?? -1)) return { condition: 'Snow showers', chinese: '阵雪', icon: '🌨' };
+    if ([95, 96, 99].includes(code ?? -1)) return { condition: 'Thunderstorm', chinese: '雷暴', icon: '⛈' };
+    return { condition: 'Unknown', chinese: '未知', icon: '•' };
   }
 
   loadCurrentLocation(): void {
