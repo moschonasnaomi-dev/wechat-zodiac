@@ -18,6 +18,7 @@ export class ShareService {
         // Keep birthday as the canonical state and accept the older key for existing links.
         const birthday = params.get('bday') ?? params.get('birthday');
         if (birthday) {
+          // Avoid navigating again while the app is only applying URL state.
           this.zodiac.setBirthday(birthday, false);
         }
       });
@@ -25,6 +26,7 @@ export class ShareService {
 
   buildShareUrl(): string {
     const url = new URL(window.location.href);
+    // Replace existing search data so shared links carry only the supported state.
     url.search = '';
     url.searchParams.set('bday', this.zodiac.birthday());
     url.searchParams.set('q', String(this.zodiacQuery()));
@@ -86,6 +88,7 @@ export class ShareService {
   private zodiacQuery(): number {
     const year = this.zodiac.birthYear();
     if (year === null) return 1;
+    // q is the 1-based position in the 12-animal cycle expected by shared links.
     return (((year - 4) % 12) + 12) % 12 + 1;
   }
 }
