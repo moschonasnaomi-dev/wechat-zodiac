@@ -30,6 +30,7 @@ const ZODIAC_PROFILES: Record<(typeof ANIMALS)[number], ZodiacProfile> = {
   Pig: { chineseName: '猪', pinyin: 'Zhū', traits: 'Kind, generous, and optimistic', luckyNumbers: [2, 5, 8] },
 };
 
+// Exact dates are listed for this range; dates outside it use the fallback below.
 const LUNAR_NEW_YEAR = {
   1999: '1999-02-16', 2000: '2000-02-05', 2001: '2001-01-24',
   2002: '2002-02-12', 2003: '2003-02-01', 2004: '2004-01-22',
@@ -151,7 +152,7 @@ export class ZodiacService {
     const boundary = LUNAR_NEW_YEAR[calendarYear as keyof typeof LUNAR_NEW_YEAR];
     if (boundary) return value < boundary ? calendarYear - 1 : calendarYear;
 
-    // Approximate the boundary for years outside the lookup table.
+    // Outside the lookup range, use an approximate February boundary.
     const fallbackBoundary = `${calendarYear}-02-${calendarYear % 2 === 0 ? '12' : '02'}`;
     return value < fallbackBoundary ? calendarYear - 1 : calendarYear;
   });
@@ -251,12 +252,14 @@ export class ZodiacService {
     const quotes = [wisdom, elementQuotes[this.element()]].filter(
       (item): item is ZodiacQuote => Boolean(item),
     );
+    // Normalize negative or out-of-range URL indices into the available quote list.
     return quotes[((this._quoteIndex() % quotes.length) + quotes.length) % quotes.length];
   });
 
   setBirthDate(date: string, updateUrl = true): void {
     if (!this.isValidBirthday(date)) return;
     this._birthDate.set(date);
+    // A changed birthday starts the insight cycle over; route hydration skips URL writes.
     this._quoteIndex.set(0);
     if (updateUrl) {
       const year = this.birthYear();
@@ -278,6 +281,7 @@ export class ZodiacService {
   stepYear(delta: 1 | -1): void {
     const [year, month, day] = this._birthDate().split('-').map(Number);
     if (!year) return;
+    // UTC avoids timezone shifts, and the month check rejects invalid dates such as Feb 29.
     const next = new Date(Date.UTC(year + delta, month - 1, day));
     if (next.getUTCMonth() !== month - 1) return;
     this.setBirthDate(next.toISOString().slice(0, 10));
@@ -286,6 +290,7 @@ export class ZodiacService {
   nextRandomQuote(): void {
     const count = 2;
     let next = this._quoteIndex();
+    // Keep the button visibly changing the insight when multiple choices exist.
     if (count > 1) {
       do {
         next = Math.floor(Math.random() * count);
