@@ -152,4 +152,17 @@ describe('WeatherService', () => {
     expect(service.suggestions()).toEqual([]);
     expect(service.temperature()).toBe(16);
   });
+
+  it('exposes loading, selected city, and mapped WMO weather data', () => {
+    expect(service.isLoading()).toBe(service.loading());
+    expect(service.selectedCity()).toBe('Amsterdam');
+    expect(service.describeWeatherCode(0)).toEqual({
+      condition: 'Clear',
+      chinese: '晴',
+      icon: '☀',
+    });
+    expect(service.describeWeatherCode(61).chinese).toBe('雨');
+    expect(service.describeWeatherCode(71).chinese).toBe('雪');
+  });
+
 });
