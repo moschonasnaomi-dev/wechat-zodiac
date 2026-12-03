@@ -126,9 +126,11 @@ export class ZodiacService {
     if (!this.isValidBirthday(value)) return null;
 
     const calendarYear = Number(value.slice(0, 4));
+    // The zodiac year changes at Lunar New Year, not at January 1.
     const boundary = LUNAR_NEW_YEAR[calendarYear as keyof typeof LUNAR_NEW_YEAR];
     if (boundary) return value < boundary ? calendarYear - 1 : calendarYear;
 
+    // Approximate the boundary for years outside the lookup table.
     const fallbackBoundary = `${calendarYear}-02-${calendarYear % 2 === 0 ? '12' : '02'}`;
     return value < fallbackBoundary ? calendarYear - 1 : calendarYear;
   });
@@ -143,6 +145,7 @@ export class ZodiacService {
   readonly animal = computed<string>(() => {
     const year = this.birthYear();
     if (year === null) return '—';
+    // The zodiac is a repeating 12-year cycle, with year 4 corresponding to the Rat.
     const index = (((year - 4) % 12) + 12) % 12;
     return ANIMALS[index];
   });
@@ -150,6 +153,7 @@ export class ZodiacService {
   readonly element = computed<string>(() => {
     const year = this.birthYear();
     if (year === null) return '—';
+    // Heavenly stems repeat every 10 years; two consecutive years share an element.
     const stemIndex = (((year - 4) % 10) + 10) % 10;
     return ELEMENTS[Math.floor(stemIndex / 2)];
   });

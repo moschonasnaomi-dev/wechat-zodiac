@@ -29,6 +29,7 @@ export class ClockService {
   );
 
   constructor() {
+    // Keep the displayed time reactive, and stop the interval with the service lifecycle.
     const id = setInterval(() => this._now.set(new Date()), 1000);
     this.destroyRef.onDestroy(() => clearInterval(id));
   }

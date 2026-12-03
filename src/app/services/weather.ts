@@ -48,6 +48,7 @@ export class WeatherService {
   private activeRequest?: Subscription;
   private suggestionsRequest?: Subscription;
   private reverseGeocodingRequest?: Subscription;
+  // Invalidates older geolocation responses when a newer location action starts.
   private currentLocationRequest = 0;
 
   private readonly _location = signal('Amsterdam');
@@ -170,6 +171,7 @@ export class WeatherService {
       `https://geocoding-api.open-meteo.com/v1/search` +
       `?name=${encodeURIComponent(name)}&count=5&language=en&format=json`;
 
+    // Wait briefly after the latest keystroke before sending a suggestions request.
     this.suggestionsRequest = timer(250)
       .pipe(
         switchMap(() => this.http.get<GeocodingResponse>(url)),
