@@ -86,6 +86,7 @@ export class WeatherService {
     this.loadWeather(52.3676, 4.9041, 'Amsterdam');
   }
 
+  // Open-Meteo uses WMO codes; return display text and an icon for each code group.
   describeWeatherCode(code: number | null): WeatherDescription {
     if (code === 0) return { condition: 'Clear', chinese: '晴', icon: '☀' };
     if (code === 1) return { condition: 'Mostly clear', chinese: '晴朗', icon: '🌤' };
@@ -115,6 +116,7 @@ export class WeatherService {
 
     navigator.geolocation.getCurrentPosition(
       (position) => {
+        // Ignore a late browser callback if the user has since selected another location.
         if (requestId !== this.currentLocationRequest) {
           return;
         }
@@ -124,6 +126,7 @@ export class WeatherService {
         this.lookupLocationName(latitude, longitude, this.currentLocationRequest);
       },
       (error) => {
+        // The first-render Amsterdam forecast remains available when geolocation fails.
         if (requestId !== this.currentLocationRequest) {
           return;
         }
@@ -226,6 +229,7 @@ export class WeatherService {
 
   loadWeather(lat: number, lon: number, label = this._location()): void {
     this.cancelCurrentLocationRequest();
+    // Cancel an older forecast so a slower response cannot overwrite the latest city.
     this.activeRequest?.unsubscribe();
     this._location.set(label);
     this._loading.set(true);
@@ -260,6 +264,7 @@ export class WeatherService {
   }
 
   private cancelCurrentLocationRequest(): void {
+    // Incrementing the token also invalidates callbacks that cannot be unsubscribed.
     this.currentLocationRequest += 1;
     this.reverseGeocodingRequest?.unsubscribe();
   }
@@ -278,6 +283,7 @@ export class WeatherService {
           }
 
           const address = response.address;
+          // Prefer the smallest available locality, then add region/country for clarity.
           const locality = address?.city
             ?? address?.town
             ?? address?.village
