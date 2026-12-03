@@ -1,7 +1,3 @@
-import { Service } from '@angular/core';
-
-@Service()
-export class Zodiac {}
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 
