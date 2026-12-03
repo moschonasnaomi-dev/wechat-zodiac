@@ -1,1 +1,46 @@
-<p>share-sheet works!</p>
+@if (open()) {
+  <div class="share-backdrop" (click)="close()" aria-hidden="true"></div>
+  <section
+    class="share-sheet"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="share-sheet-title"
+  >
+    <div class="sheet-header">
+      <div>
+        <p class="sheet-kicker">Share your fortune</p>
+        <h2 id="share-sheet-title">Send your zodiac</h2>
+      </div>
+      <button type="button" class="sheet-close" (click)="close()" aria-label="Close share sheet">
+        ×
+      </button>
+    </div>
+
+    <div class="share-options">
+      <button type="button" (click)="copyLink()">
+        <span aria-hidden="true">⛓</span>
+        <strong>Copy link</strong>
+      </button>
+      @if (nativeShareSupported) {
+        <button type="button" (click)="nativeShare()">
+          <span aria-hidden="true">↗</span>
+          <strong>Share</strong>
+        </button>
+      }
+      <button type="button" (click)="openWhatsApp()">
+        <span aria-hidden="true">W</span>
+        <strong>WhatsApp</strong>
+      </button>
+      <button type="button" (click)="openX()">
+        <span aria-hidden="true">X</span>
+        <strong>X</strong>
+      </button>
+      <button type="button" (click)="openLinkedIn()">
+        <span aria-hidden="true">in</span>
+        <strong>LinkedIn</strong>
+      </button>
+    </div>
+
+    <p class="share-toast" role="status" aria-live="polite">{{ share.status() }}</p>
+  </section>
+}
