@@ -1,12 +1,15 @@
 import { TestBed } from '@angular/core/testing';
-import { Share } from './share';
+import { provideRouter } from '@angular/router';
+import { ShareService } from './share';
 
-describe('Share', () => {
-  let service: Share;
+describe('ShareService', () => {
+  let service: ShareService;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(Share);
+    TestBed.configureTestingModule({
+      providers: [provideRouter([])],
+    });
+    service = TestBed.inject(ShareService);
   });
 
   it('should be created', () => {
